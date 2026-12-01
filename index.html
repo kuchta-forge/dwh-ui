@@ -49,24 +49,10 @@
       <section id="deployment-page" aria-labelledby="deployment-title" hidden>
         <div class="page-heading">
           <h1 id="deployment-title" tabindex="-1">Deployment</h1>
-          <p>Choose an operation and target environments to preview the workflow inputs.</p>
+          <p>Select target environments to generate infrastructure deployment plans.</p>
         </div>
 
         <form id="deployment-form">
-          <fieldset class="operation-fieldset">
-            <legend>Operation</legend>
-            <div class="operation-grid">
-              <label class="operation-card">
-                <input type="radio" name="operation" value="validate" checked>
-                <span>Validate configuration</span>
-              </label>
-              <label class="operation-card">
-                <input type="radio" name="operation" value="plan">
-                <span>Generate deployment plan</span>
-              </label>
-            </div>
-          </fieldset>
-
           <fieldset class="target-fieldset">
             <legend>Target environments</legend>
             <div class="selection-tools">
@@ -80,7 +66,7 @@
 
           <div class="form-actions">
             <output id="selected-count" aria-live="polite">0 of 8 environments selected</output>
-            <button type="submit" class="primary-button" id="deployment-action" disabled>Run validation</button>
+            <button type="submit" class="primary-button" id="deployment-action" disabled>Generate plan</button>
           </div>
         </form>
 
@@ -91,7 +77,7 @@
           </div>
           <p class="preview-notice">Preview mode — no workflow has been executed.</p>
           <dl class="preview-details">
-            <dt>Operation</dt><dd id="preview-operation"></dd>
+            <dt>Operation</dt><dd>Generate deployment plan</dd>
             <dt>Targets</dt><dd id="preview-targets"></dd>
           </dl>
           <pre tabindex="0" aria-label="Proposed workflow dispatch payload"><code id="preview-payload"></code></pre>
@@ -102,7 +88,8 @@
   </div>
 
   <footer class="footer">
-    <span><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#workflow"></use></svg>Powered by GitHub Actions</span>
+    <span class="footer-powered"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#workflow"></use></svg>Powered by GitHub Actions</span>
+    <p class="footer-motto">May your plans be predictable, your states consistent, and your deployments uneventful.</p>
     <span class="footer-meta"><span>v0.1.0</span><span class="preview-label">Preview mode</span></span>
   </footer>
 

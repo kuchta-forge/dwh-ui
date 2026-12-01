@@ -49,7 +49,6 @@ export function initializeDeployment() {
     const selected = targets.filter((target) => target.checked).length;
     count.value = `${selected} of ${targets.length} environments selected`;
     action.disabled = selected === 0;
-    action.textContent = form.elements.operation.value === "plan" ? "Generate plan" : "Run validation";
     preview.hidden = true;
     copyStatus.textContent = "";
   }
@@ -78,8 +77,6 @@ export function initializeDeployment() {
     const selected = targets.filter((target) => target.checked);
     if (selected.length === 0) return;
 
-    const operation = form.querySelector('input[name="operation"]:checked');
-    preview.querySelector("#preview-operation").textContent = operation.labels[0].textContent.trim();
     preview.querySelector("#preview-targets").textContent = selected.map((target) => target.getAttribute("aria-label")).join(", ");
     const inputs = Object.fromEntries(targets.map((target) => [target.name, target.checked]));
     payload.textContent = JSON.stringify({ ref: workflowRef, inputs }, null, 2);

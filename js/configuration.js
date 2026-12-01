@@ -7,7 +7,7 @@ export const navigation = [
     label: "Deployment",
     href: "#deployment",
     title: "Infrastructure Deployment",
-    description: "Select target environments and preview a configuration validation or deployment plan.",
+    description: "Select target environments and preview a deployment plan.",
   },
   {
     icon: "blocks",

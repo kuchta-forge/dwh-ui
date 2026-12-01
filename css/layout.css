@@ -5,16 +5,31 @@ body {
 }
 
 .topbar, .footer {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: var(--space-3);
   padding-inline: var(--space-5);
   background: var(--surface);
 }
 
-.topbar { min-height: 68px; border-bottom: 1px solid var(--border); }
-.footer { min-height: 54px; border-top: 1px solid var(--border); }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  min-height: 68px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer {
+  display: grid;
+  grid-template-areas: "powered motto meta";
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, max-content) minmax(14rem, 1fr);
+  min-height: 54px;
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.footer-powered { grid-area: powered; }
+.footer-motto { grid-area: motto; }
+.footer-meta { grid-area: meta; justify-self: end; }
 
 .workspace {
   display: grid;
@@ -37,7 +52,7 @@ main {
   min-width: 0;
 }
 
-.overview-grid, .market-grid, .operation-grid {
+.overview-grid, .market-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
@@ -49,6 +64,7 @@ main {
   #navigation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   main { padding: var(--space-6) var(--space-4); }
   .topbar, .footer { padding-inline: var(--space-4); }
+  .footer { grid-template-areas: "motto motto" "powered meta"; grid-template-columns: 1fr auto; }
 }
 
 @media (max-width: 640px) {
@@ -56,7 +72,11 @@ main {
 }
 
 @media (max-width: 470px) {
-  .overview-grid, .market-grid, .operation-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .overview-grid, .market-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .topbar { flex-wrap: wrap; padding-block: var(--space-2); }
-  .footer { flex-wrap: wrap; padding-block: var(--space-2); }
+}
+
+@media (max-width: 380px) {
+  .footer { grid-template-areas: "motto" "powered" "meta"; grid-template-columns: 1fr; justify-items: center; }
+  .footer-meta { justify-self: center; }
 }
