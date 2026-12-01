@@ -1,5 +1,5 @@
-import { navigation, organizationUrl } from "./configuration.js";
-import { initializeDeployment } from "./deployment.js";
+import { navigation, organizationUrl } from "./portal-config.js";
+import { initializeDeployment } from "./deployment-plan.js";
 
 function icon(name, classes = "") {
   return `<svg class="icon ${classes}" aria-hidden="true"><use href="./assets/icons.svg#${name}"></use></svg>`;

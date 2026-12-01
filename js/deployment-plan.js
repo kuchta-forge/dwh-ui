@@ -1,4 +1,4 @@
-import { environments, markets, workflowRef } from "./configuration.js";
+import { environments, markets, workflowRef } from "./portal-config.js";
 
 function marketCard({ code, name }) {
   return `
